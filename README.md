@@ -219,3 +219,26 @@ For a successful read operation, the pull-down transistor M1 must be sufficientl
 
 This introduces a fundamental sizing trade-off: increasing the pull-down transistor strength or reducing the access transistor strength generally improves read stability (while making write operation more difficult).
 
+### 4.4 Write Operation
+
+During a write operation, the precharge circuit is disabled, and the write driver forces the bitlines to complementary logic levels. The wordline (WL) is then asserted, turning on the access transistors M5 and M6.
+
+Consider the cell initially storing Q = 1 and QB = 0. To write a logic 0 into Q:
+
+- BL is driven to logic 0.
+- BLB is driven to logic 1.
+- M6 begins pulling Q towards ground, opposing the pull-up transistor M4.
+- As Q decreases, M1 weakens and M2 begins conducting, raising QB.
+- The positive feedback between the cross-coupled inverters reinforces this transition, eventually establishing Q = 0 and QB = 1.
+
+Once the new state is established, WL is deasserted, isolating the cell from the bitlines and retaining the newly written data.
+
+#### Write Ability
+
+For a successful write operation, the access transistor M6 must be sufficiently strong to overcome the pull-up transistor M4 and initiate the state transition.
+
+The ease with which the stored data can be overwritten is characterised using the **Write Trip Point (WTP)**.
+
+Increasing the access transistor strength or reducing the pull-up transistor strength generally improves write ability (while making the read operation more difficult).
+
+**This conflicting requirement between read stability and write ability forms the fundamental transistor sizing trade-off in a 6T SRAM cell.**
