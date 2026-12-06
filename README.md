@@ -251,7 +251,7 @@ Since transistor strength depends on both device dimensions and technology-speci
 
 ### 5.1 MOSFET Characterisation
 
-The NMOS and PMOS transistors are characterised using DC simulations in Ngspice to extract their threshold voltages and process transconductance parameters.
+DC simulations are performed in Ngspice to extract the effective threshold voltages and process transconductance parameters of the NMOS and PMOS devices.
 
 #### Simulation Conditions
 
@@ -262,66 +262,86 @@ The NMOS and PMOS transistors are characterised using DC simulations in Ngspice 
 | Drain-to-Source Voltage | 0.05 V | −0.05 V |
 | Process Corner | TT | TT |
 
-A small drain-to-source voltage is applied, and the gate voltage is swept to obtain the drain current characteristics. The approximately linear portion above threshold is used for parameter extraction.
+A small drain-to-source voltage is applied while sweeping the gate voltage. The approximately linear portion of the resulting drain current characteristic above threshold is used for parameter extraction.
 
 #### NMOS Characterisation
 
-![NMOS Characterisation](figures/nmos_characterisation.png)
+![NMOS Schematic](figures/nmos_schematic.png)
 
-*NMOS drain current versus gate-to-source voltage at VDS = 0.05 V.*
+*NMOS characterisation testbench designed in Xschem.*
+
+![NMOS Transfer Characteristics](figures/nmos_characterisation.png)
+
+*NMOS drain current versus gate-to-source voltage at a drain-to-source voltage of 0.05 V.*
 
 #### PMOS Characterisation
 
-![PMOS Characterisation](figures/pmos_characterisation.png)
+![PMOS Schematic](figures/pmos_schematic.png)
 
-*PMOS drain current magnitude versus source-to-gate voltage at VSD = 0.05 V.*
+*PMOS characterisation testbench designed in Xschem.*
+
+![PMOS Transfer Characteristics](figures/pmos_characterisation.png)
+
+*PMOS drain current magnitude versus source-to-gate voltage at a source-to-drain voltage of 0.05 V.*
 
 #### Parameter Extraction
 
-The MOSFET drain current in the linear region is approximated by:
+The NMOS drain current in the linear region is approximated by:
 
 $$
-I_D=k_n'\frac{W}{L}
-\left[(V_{GS}-V_{TN})V_{DS}-\frac{V_{DS}^{2}}{2}\right]
+\displaystyle I_D = k_n' \frac{W}{L}
+\left[
+(V_{GS}-V_{TN})V_{DS}
+-\frac{V_{DS}^{2}}{2}
+\right]
 $$
 
 where:
 
-- $k_n'=\mu_n C_{ox}$ is the NMOS process transconductance parameter.
-- $V_{TN}$ is the NMOS threshold voltage.
-- $W$ and $L$ are the transistor width and channel length.
+- $k_n'=\mu_n C_{ox}$ is the process transconductance parameter.
+- $V_{TN}$ is the threshold voltage.
+- $W$ is the transistor width.
+- $L$ is the channel length.
 
 At a fixed drain-to-source voltage, the slope of the drain current characteristic is approximately:
 
 $$
-m=\frac{\Delta I_D}{\Delta V_{GS}}
+\displaystyle m=\frac{\Delta I_D}{\Delta V_{GS}}
 $$
 
-Therefore,
+Differentiating the linear-region current equation with respect to the gate-to-source voltage gives:
 
 $$
-k_n'=\frac{mL}{WV_{DS}}
+\displaystyle m=k_n'\frac{W}{L}V_{DS}
 $$
 
-Rearranging the drain current equation gives:
+Therefore, the process transconductance parameter is obtained as:
 
 $$
-V_{TN}=V_{GS}-\frac{I_D}{m}-\frac{V_{DS}}{2}
+\boxed{\displaystyle k_n'=\frac{mL}{WV_{DS}}}
 $$
 
-The same extraction methodology is applied to the PMOS transistor using the magnitudes of its current and terminal voltages.
+Rearranging the drain current equation gives the threshold voltage:
+
+$$
+\boxed{\displaystyle V_{TN}=V_{GS}-\frac{I_D}{m}-\frac{V_{DS}}{2}}
+$$
+
+The same extraction methodology is applied to the PMOS transistor using the magnitudes of its terminal voltages and drain current.
 
 #### Extracted Parameters
 
 | Parameter | NMOS | PMOS |
 |---|---:|---:|
-| Threshold Voltage Magnitude | 0.75338 V | 0.75479 V |
+| Effective Threshold Voltage Magnitude | 0.75338 V | 0.75479 V |
 | Effective Process Transconductance Parameter | 244.04 µA/V² | 49.61 µA/V² |
 
 The ratio of the extracted process transconductance parameters is:
 
 $$
-\frac{k_n'}{k_p'}=\frac{244.04}{49.61}\approx4.92
+\displaystyle \frac{k_n'}{k_p'}=\frac{244.04}{49.61}\approx4.92
 $$
 
-This indicates that, under the adopted linear-region approximation, the NMOS transistor exhibits greater drive strength than the PMOS transistor of identical dimensions.
+This indicates that the NMOS transistor exhibits greater drive strength than a PMOS transistor of identical dimensions under the adopted linear-region approximation.
+
+These effective parameters are used for initial analytical transistor sizing. Since the square-law equations approximate actual MOSFET behaviour, the analytical sizing decisions are subsequently validated through SPICE simulations.
