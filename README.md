@@ -86,3 +86,31 @@ The Implementation starts off with baseline characterisation, followed by:
 - Final functional verification.
 
 This project was done with the aim to explore multiple design configurations and evaluates their suitability for different design priorities. The final design is selected to achieve a balance between performance, stability and power efficiency.
+
+## 2. Design Objectives and Specifications
+
+The primary objective of this project was to improve the performance and stability of a 6T SRAM cell while maintaining reasonable power consumption and area footprint.
+
+The key design objectives kept in mind during the implementation process were:
+
+- Reduce read and write delays.
+- Improve read stability and write ability.
+- Optimise transistor dimensions and timing of the control signal assertions.
+- Evaluate competing design configurations and weigh their trade-offs.
+- Select a final design based on our requirement.
+
+### Design Specifications
+
+| Parameter | Specification |
+|---|---|
+| Technology | SKY130 CMOS |
+| Technology Node | 130 nm |
+| SRAM Architecture | Single 6T bitcell |
+| Supply Voltage | 1.8 V |
+| Process Corner | TT (Typical-Typical) |
+| Nominal Temperature | 27°C |
+| Channel Length | 0.15 µm |
+| Peripheral Circuits | Precharge Circuit, Wordline Driver, Write Driver and Sense Amplifier |
+| Sense Amplifier | StrongARM Latch |
+| Design Level | Transistor-level schematic |
+
