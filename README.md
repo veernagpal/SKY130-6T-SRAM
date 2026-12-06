@@ -136,22 +136,13 @@ To automate the simulation and optimisation process, two scripting tools are use
 
 ### Simulation Workflow
 
-```text
-Xschem (Schematic Design)
-          ↓
-SPICE Netlist Generation
-          ↓
-Bash (Parameter Sweeps and Automation)
-          ↓
-Ngspice (Circuit Simulation)
-          ↓
-AWK (Data Extraction and Processing)
-          ↓
-CSV (Structured Results)
-          ↓
-Design Comparison and Optimisation
+```mermaid
+flowchart LR
+    A["Xschem<br/>Schematic Design"] --> B["Bash<br/>Automation"]
+    B --> C["Ngspice<br/>Simulation"]
+    C --> D["AWK<br/>Data Processing"]
+    D --> E["Design<br/>Optimisation"]
 ```
-
 
 This workflow is used throughout timing optimisation, transistor sizing sweeps, sense amplifier optimisation and final circuit characterisation.
 
