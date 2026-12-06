@@ -114,3 +114,37 @@ The key design objectives kept in mind during the implementation process were:
 | Sense Amplifier | StrongARM Latch |
 | Design Level | Transistor-level schematic |
 
+## 3. Tools and Technology
+
+The design, characterisation and optimisation are carried out using open-source Electronic Design Automation (EDA) tools and the SKY130 Process Design Kit (PDK).
+
+| Tool / Technology | Purpose |
+|---|---|
+| SKY130A PDK | 130 nm CMOS technology and transistor models |
+| Xschem | Transistor-level schematic design and SPICE netlist generation |
+| Ngspice | DC and transient simulations, circuit characterisation and metric extraction |
+
+### Simulation Automation and Data Processing
+
+To automate the simulation and optimisation process, two scripting tools are used:
+
+- **Bash:** Automates simulation runs, generates modified SPICE netlists, performs parameter sweeps and saves simulation outputs.
+- **AWK:** A text-processing language, used to extract simulation results, perform numerical calculations, convert units, verify functionality and organise results into CSV files.
+
+### Simulation Workflow
+
+```mermaid
+flowchart TD
+    A["Xschem - Schematic Design and Netlist Generation"]
+    B["Bash - Parameter Modification and Simulation Automation"]
+    C["Ngspice - Circuit Simulation and Measurements"]
+    D["AWK - Data Extraction and Numerical Processing"]
+    E["CSV - Structured Simulation Results"]
+    F["Design Comparison and Optimisation"]
+
+    A --> B --> C --> D --> E --> F
+```
+
+This workflow is used throughout timing optimisation, transistor sizing sweeps, sense amplifier optimisation and final circuit characterisation.
+
+
