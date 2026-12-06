@@ -242,3 +242,86 @@ The ease with which the stored data can be overwritten is characterised using th
 Increasing the access transistor strength or reducing the pull-up transistor strength generally improves write ability (while making the read operation more difficult).
 
 **This conflicting requirement between read stability and write ability forms the fundamental transistor sizing trade-off in a 6T SRAM cell.**
+
+## 5. Analytical Transistor Sizing
+
+The initial transistor dimensions are determined analytically based on the read stability and write ability requirements of the 6T SRAM cell.
+
+Since transistor strength depends on both device dimensions and technology-specific characteristics, the SKY130 NMOS and PMOS devices are first characterised to extract their electrical parameters.
+
+### 5.1 MOSFET Characterisation
+
+The NMOS and PMOS transistors are characterised using DC simulations in Ngspice to extract their threshold voltages and process transconductance parameters.
+
+#### Simulation Conditions
+
+| Parameter | NMOS | PMOS |
+|---|---:|---:|
+| Width | 1 µm | 1 µm |
+| Channel Length | 0.15 µm | 0.15 µm |
+| Drain-to-Source Voltage | 0.05 V | −0.05 V |
+| Process Corner | TT | TT |
+
+A small drain-to-source voltage is applied, and the gate voltage is swept to obtain the drain current characteristics. The approximately linear portion above threshold is used for parameter extraction.
+
+#### NMOS Characterisation
+
+![NMOS Characterisation](figures/nmos_characterisation.png)
+
+*NMOS drain current versus gate-to-source voltage at VDS = 0.05 V.*
+
+#### PMOS Characterisation
+
+![PMOS Characterisation](figures/pmos_characterisation.png)
+
+*PMOS drain current magnitude versus source-to-gate voltage at VSD = 0.05 V.*
+
+#### Parameter Extraction
+
+The MOSFET drain current in the linear region is approximated by:
+
+$$
+I_D=k_n'\frac{W}{L}
+\left[(V_{GS}-V_{TN})V_{DS}-\frac{V_{DS}^{2}}{2}\right]
+$$
+
+where:
+
+- $k_n'=\mu_n C_{ox}$ is the NMOS process transconductance parameter.
+- $V_{TN}$ is the NMOS threshold voltage.
+- $W$ and $L$ are the transistor width and channel length.
+
+At a fixed drain-to-source voltage, the slope of the drain current characteristic is approximately:
+
+$$
+m=\frac{\Delta I_D}{\Delta V_{GS}}
+$$
+
+Therefore,
+
+$$
+k_n'=\frac{mL}{WV_{DS}}
+$$
+
+Rearranging the drain current equation gives:
+
+$$
+V_{TN}=V_{GS}-\frac{I_D}{m}-\frac{V_{DS}}{2}
+$$
+
+The same extraction methodology is applied to the PMOS transistor using the magnitudes of its current and terminal voltages.
+
+#### Extracted Parameters
+
+| Parameter | NMOS | PMOS |
+|---|---:|---:|
+| Threshold Voltage Magnitude | 0.75338 V | 0.75479 V |
+| Effective Process Transconductance Parameter | 244.04 µA/V² | 49.61 µA/V² |
+
+The ratio of the extracted process transconductance parameters is:
+
+$$
+\frac{k_n'}{k_p'}=\frac{244.04}{49.61}\approx4.92
+$$
+
+This indicates that, under the adopted linear-region approximation, the NMOS transistor exhibits greater drive strength than the PMOS transistor of identical dimensions.
