@@ -73,3 +73,16 @@
 16. Future Improvements
 17. References
 
+## 1. Project Overview
+
+This project focuses on the design, characterisation and optimisation of a 6T SRAM cell using SKY130 CMOS technology, along with the peripheral circuits required for read and write operations.
+
+The Implementation starts off with baseline characterisation, followed by:
+
+- Control signal timing optimisation.
+- Joint transistor sizing optimisation.
+- Performance, power and stability trade-off analysis.
+- Sense amplifier optimisation.
+- Final functional verification.
+
+This project was done with the aim to explore multiple design configurations and evaluates their suitability for different design priorities. The final design is selected to achieve a balance between performance, stability and power efficiency.
