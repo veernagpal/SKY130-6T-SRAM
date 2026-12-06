@@ -133,9 +133,6 @@ To automate the simulation and optimisation process, two scripting tools are use
 
 ### Simulation Workflow
 
-
-### Simulation Workflow
-
 ```mermaid
 flowchart LR
     A["Xschem<br/>Schematic Design"] --> B["Bash<br/>Automation"]
