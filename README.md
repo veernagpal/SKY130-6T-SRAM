@@ -177,3 +177,26 @@ M1 and M2 form the left CMOS inverter, while M3 and M4 form the right CMOS inver
 The access transistors M5 and M6 are controlled by the wordline (WL). When WL is asserted, M5 connects QB to BLB, while M6 connects Q to BL, enabling read and write operations.
 
 The SRAM cell operates in three fundamental modes: hold, read and write.
+
+### 4.2 Hold Operation
+
+During the hold operation, the wordline (WL) is held at logic 0, turning off the access transistors M5 and M6. This isolates the storage nodes Q and QB from the bitlines.
+
+Consider the cell storing Q = 1 and QB = 0.
+
+| Transistor | State |
+|---|---|
+| M1 | ON |
+| M2 | OFF |
+| M3 | OFF |
+| M4 | ON |
+| M5 | OFF |
+| M6 | OFF |
+
+M4 maintains Q at VDD, while M1 maintains QB at ground. The positive feedback between the two cross-coupled inverters reinforces the stored state.
+
+The same mechanism applies when Q = 0 and QB = 1, with the transistor states reversed within the two inverters.
+
+As long as the supply voltage is maintained, the cell retains its stored data without requiring periodic refresh.
+
+
