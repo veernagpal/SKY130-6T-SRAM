@@ -149,7 +149,7 @@ This workflow is used throughout timing optimisation, transistor sizing sweeps, 
 
 A six-transistor (6T) SRAM cell stores one bit of information using two cross-coupled CMOS inverters and two access transistors. The cross-coupled inverters form a positive feedback loop that retains the stored data as long as the power supply is maintained.
 
-![6T SRAM Bitcell](figures/6t_sram_reference.png)
+<img width="500" height="375" alt="image" src="https://github.com/user-attachments/assets/f60ed1c0-4cce-4866-bd89-0986e9750d3d" />
 
 *Figure 1: Conventional 6T SRAM bitcell.*
 
