@@ -199,4 +199,23 @@ The same mechanism applies when Q = 0 and QB = 1, with the transistor states rev
 
 As long as the supply voltage is maintained, the cell retains its stored data without requiring periodic refresh.
 
+### 4.3 Read Operation
+
+Before a read operation, both bitlines (BL and BLB) are precharged to VDD. The precharge circuit is then disabled, and the wordline (WL) is asserted, turning on the access transistors M5 and M6.
+
+Consider the cell storing Q = 1 and QB = 0.
+
+- BL remains approximately at VDD since Q is already at logic 1.
+- BLB begins discharging through the access transistor M5 and the pull-down transistor M1.
+- A voltage difference develops between BL and BLB, which is detected and amplified by the sense amplifier to determine the stored data.
+
+#### Read Disturb
+
+During the read operation, the precharged BLB attempts to raise the voltage at QB through M5, while M1 attempts to maintain QB at ground.
+
+This contention causes a temporary rise in the voltage at QB, known as **read disturb**.
+
+For a successful read operation, the pull-down transistor M1 must be sufficiently strong relative to the access transistor M5 to prevent the stored data from being overwritten.
+
+This introduces a fundamental sizing trade-off: increasing the pull-down transistor strength or reducing the access transistor strength generally improves read stability (while making write operation more difficult).
 
