@@ -66,7 +66,6 @@
     - 14.1 Design Optimisation Progression
     - 14.2 Baseline vs Optimised Design
     - 14.3 Comparison with Reference Designs
-    - 14.4 Key Engineering Observations
 15. Reproducing the Results
     - 15.1 Environment Setup
     - 15.2 Repository Organisation
