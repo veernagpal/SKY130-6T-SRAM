@@ -143,4 +143,37 @@ flowchart LR
 
 This workflow is used throughout timing optimisation, transistor sizing sweeps, sense amplifier optimisation and final circuit characterisation.
 
+## 4. SRAM Architecture and Operation
 
+### 4.1 6T SRAM Bitcell
+
+A six-transistor (6T) SRAM cell stores one bit of information using two cross-coupled CMOS inverters and two access transistors. The cross-coupled inverters form a positive feedback loop that retains the stored data as long as the power supply is maintained.
+
+![6T SRAM Bitcell](figures/6t_sram_reference.png)
+
+*Figure 1: Conventional 6T SRAM bitcell.*
+
+#### Transistor Classification
+
+| Transistors | Type | Function |
+|---|---|---|
+| M1, M3 | NMOS | Pull-down (PD) |
+| M2, M4 | PMOS | Pull-up (PU) |
+| M5, M6 | NMOS | Access (AX) |
+
+M1 and M2 form the left CMOS inverter, while M3 and M4 form the right CMOS inverter. The output of each inverter is connected to the input of the other, forming a bistable storage circuit.
+
+#### Node and Signal Definitions
+
+| Signal | Description |
+|---|---|
+| Q | Storage node |
+| QB | Complementary storage node |
+| BL | Bitline |
+| BLB | Complementary bitline |
+| WL | Wordline |
+| VDD | Supply voltage |
+
+The access transistors M5 and M6 are controlled by the wordline (WL). When WL is asserted, M5 connects QB to BLB, while M6 connects Q to BL, enabling read and write operations.
+
+The SRAM cell operates in three fundamental modes: hold, read and write.
