@@ -277,9 +277,7 @@ A small drain-to-source voltage is applied while sweeping the gate voltage. The 
 
 #### PMOS Characterisation
 
-![PMOS Schematic](figures/pmos_schematic.png)
-
-*PMOS characterisation testbench designed in Xschem.*
+A similar characterization testbench was made for the PMOS and the following plot was obtained :
 
 ![PMOS Transfer Characteristics](figures/pmos_characterisation.png)
 
