@@ -168,14 +168,6 @@ These dimensions provide a starting point for simulation-based characterisation 
 
 The 6T bitcell and its peripheral circuits are integrated into a complete 36-transistor SRAM implementation in Xschem.
 
-<p align="center">
-  <img src="figures/sram_architecture.png" width="700">
-</p>
-
-<p align="center">
-  <i>Architectural overview of the implemented SRAM system.</i>
-</p>
-
 | Circuit | Transistor Count |
 |---|---:|
 | 6T Bitcell | 6 |
@@ -187,15 +179,11 @@ The 6T bitcell and its peripheral circuits are integrated into a complete 36-tra
 
 Each bitline is loaded with a 20 fF capacitor to model an assumed capacitive load.
 
-<p align="center">
-  <img src="figures/sram_integrated_schematic.png" width="950">
-</p>
+<img width="907" height="808" alt="image" src="https://github.com/user-attachments/assets/49b375ee-2ead-4294-97f6-e920824b09c8" />
 
 <p align="center">
   <i>Complete transistor-level SRAM implementation in Xschem.</i>
 </p>
 
 Separate supply sources are used for the bitcell and peripheral circuitry, enabling independent measurement of their energy consumption and standby power.
-
-The integrated circuit forms the basis for subsequent functional verification, performance characterisation and optimisation.
 
