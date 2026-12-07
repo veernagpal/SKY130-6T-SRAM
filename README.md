@@ -56,15 +56,15 @@
 
 ## 1. Project Overview
 
-This project presents the schematic-level design and optimisation of a single 6T SRAM bitcell with the peripheral circuitry required for read and write operations.
+This project presents the schematic-level design and optimisation of a single 6T SRAM bitcell with the associated peripheral circuitry required for read and write operations.
 
-The design is implemented using the SKY130 process technology and characterised through SPICE simulations. Starting from an analytically sized baseline design, a systematic optimisation methodology is adopted to improve performance and stability while evaluating the associated energy and transistor sizing trade-offs.
+The design is implemented using the SKY130 process technology and characterised through SPICE simulations. Starting from a baseline design, a systematic optimisation workflow is adopted to improve performance and stability while evaluating the associated energy and transistor sizing trade-offs.
 
-The project involves three major optimisation stages:
+The project involves three major optimisations:
 
-- Control timing optimisation through four timing experiments.
-- Joint bitcell transistor sizing optimisation across 27 design configurations.
-- Sense amplifier optimisation across five transistor sizing configurations.
+- Control timing optimisation through timing experiments.
+- Joint bitcell transistor sizing via **Shmoo Plots**.
+- Sense amplifier optimisation.
 
 The final design is validated through bidirectional read and write operations and compared against the baseline design.
 
@@ -84,7 +84,6 @@ The primary objective is to improve read and write performance while maintaining
 | Sense Amplifier | StrongARM Latch |
 | Design Level | Transistor-level Schematic |
 
-Performance, stability and energy consumption are evaluated under nominal operating conditions. Total transistor width is used as a relative sizing metric rather than a physical layout area measurement.
 
 ### 1.2 Tools and Technology
 
@@ -94,7 +93,7 @@ Performance, stability and energy consumption are evaluated under nominal operat
 | Xschem | Transistor-level schematic design and netlist generation |
 | Ngspice | DC and transient simulations |
 
-Bash (Bourne Again Shell) and AWK (Aho, Weinberger and Kernighan) are used for automating parameter sweeps, extracting simulation metrics and processing results.
+Bash and AWK are used for automating parameter sweeps, extracting simulation metrics and processing results.
 
 ```mermaid
 flowchart LR
