@@ -790,7 +790,7 @@ $$
 | Total Width (µm) | 7.334 | 3.840 | 4.840 | 5.334 | 6.334 |
 | Width Reduction (%) | — | 47.64 | 34.01 | 27.27 | 13.64 |
 
-![Uploading image.png…]()
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/fdb9780f-4a49-4b35-b240-0cf7dbb491f5" />
 
 <img src="figures/shortlisted_width.png" width="800">
 </p>
