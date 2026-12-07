@@ -991,6 +991,48 @@ Control timing optimisation contributes the largest reduction in access latency 
 Bitcell sizing improves read stability and write ability while reducing read disturb and total transistor width. Sense amplifier sizing further reduces read latency at the expense of increased read energy relative to the timing-optimised baseline.
 
 
+## 8. Reproducibility
+
+The schematics, SPICE netlists, automation scripts, numerical results and characterisation figures are provided to support reproducibility of the design and optimisation methodology.
+
+**Repository Organisation**
+
+| Directory | Contents |
+|---|---|
+| `schematics/` | Xschem circuit schematics |
+| `netlists/` | SPICE netlists and bitcell definitions |
+| `scripts/` | Bash scripts for characterisation, parameter sweeps and functional verification |
+| `results/` | Numerical simulation results in CSV format |
+| `figures/` | Simulation waveforms, characterisation plots and comparison graphs |
+
+**Required Tools**
+
+- SKY130A Process Design Kit
+- Xschem
+- Ngspice
+- Bash and AWK
+- Linux or Windows Subsystem for Linux (WSL)
+
+**Simulation Procedure**
+
+1. Install the required tools and configure the SKY130A PDK.
+2. Update the PDK model paths and script file paths to match the local installation and repository structure.
+3. Open the SRAM schematic using Xschem or simulate the provided SPICE netlists directly using Ngspice.
+4. Execute the corresponding automation scripts to reproduce the static characterisation, dynamic sizing sweep, sense amplifier optimisation and final nominal verification.
+
+**Automation Scripts**
+
+| Script | Purpose |
+|---|---|
+| `static_sweep.sh` | Static stability characterisation across 27 bitcell sizing configurations |
+| `dynamic_sweep.sh` | Dynamic performance and energy analysis of shortlisted designs |
+| `sa_sweep.sh` | Sense amplifier transistor sizing optimisation |
+| `final_nominal.sh` | Bidirectional functional verification and final performance characterisation |
+
+All reported results are obtained from schematic-level simulations under nominal operating conditions.
+
+Future extensions include PVT characterisation, Monte Carlo mismatch analysis, physical layout, DRC, LVS, parasitic extraction and post-layout verification.
+
 
 
 
