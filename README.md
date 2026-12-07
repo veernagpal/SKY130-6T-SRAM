@@ -185,5 +185,4 @@ Each bitline is loaded with a 20 fF capacitor to model an assumed capacitive loa
   <i>Complete transistor-level SRAM implementation in Xschem.</i>
 </p>
 
-Separate supply sources are used for the bitcell and peripheral circuitry, enabling independent measurement of their energy consumption and standby power.
 
