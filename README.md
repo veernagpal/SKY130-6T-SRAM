@@ -21,7 +21,6 @@
    - Sense Amplifier Enable Timing
    - Read Wordline Pulse Width
    - Write Enable Setup Time
-   - Write Wordline and Enable Pulse Widths
    - Timing Optimisation Results
 
 5. Transistor Sizing Optimisation
