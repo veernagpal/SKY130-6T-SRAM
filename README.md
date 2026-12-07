@@ -6,9 +6,7 @@
    - Tools and Technology
 
 2. SRAM Design and Implementation
-   - 6T Bitcell Architecture and Operation
    - Initial Transistor Sizing
-   - Peripheral Circuit Design
    - Integrated SRAM Schematic
 
 3. Baseline Characterisation
@@ -97,8 +95,9 @@ flowchart LR
     D --> E["Design<br/>Optimisation"]
 ```
 
+## SRAM Design and Implementation
 
-### 2.2 Initial Transistor Sizing
+### 2.1 Initial Transistor Sizing
 
 #### MOSFET Characterisation
 
@@ -156,7 +155,7 @@ Based on these considerations, the baseline bitcell dimensions are selected as f
 These dimensions provide a starting point for simulation-based characterisation and optimisation, rather than an analytically guaranteed optimum.
 
 
-### 2.4 Integrated SRAM Schematic
+### 2.2 Integrated SRAM Schematic
 
 The 6T bitcell and its peripheral circuits are integrated into a complete 36-transistor SRAM implementation in Xschem.
 
