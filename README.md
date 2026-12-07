@@ -242,7 +242,31 @@ The maximum separation between the rotated curves is determined for each lobe. T
 
 The reduction in noise margin during reading results from contention between the access and pull-down transistors.
 
-Improving RSNM without excessively compromising write ability is therefore a major objective of the subsequent transistor sizing optimisation.
+
+### 3.2 Write Trip Point
+
+The Write Trip Point (WTP) is the bitline voltage at which the SRAM cell changes its stored state during a DC write operation.
+
+To extract the WTP:
+
+- The cell is initialised to a known logic state.
+- The wordline is held at VDD.
+- One bitline is maintained at VDD while the other is swept from VDD towards ground.
+- The bitline voltage corresponding to the crossover of Q and QB is extracted.
+
+<img width="948" height="395" alt="image" src="https://github.com/user-attachments/assets/39d7736a-81d8-48cf-9de6-b9a9884f755e" />
+
+<i>DC write characteristics for complementary bitline sweeps.</i>
+</p>
+
+| Metric | Baseline Result |
+|---|---:|
+| Write Trip Point | 441.62 mV |
+
+A higher WTP indicates better write ability, since a smaller reduction in bitline voltage is sufficient to flip the stored state.
+
+
+
 
 
 
