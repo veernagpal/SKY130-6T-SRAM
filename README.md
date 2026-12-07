@@ -455,12 +455,9 @@ The SAE waiting time is progressively reduced while retaining the original trans
 | 80 | 193.25 | 46.14 | 126.14 | PASS |
 | 60 | 23.22 | 47.53 | 107.53 | PASS |
 
-<p align="center">
-  <img src="figures/sae_timing_sweep.png" width="750">
-</p>
+<img width="1781" height="1017" alt="image" src="https://github.com/user-attachments/assets/29e5e72f-1736-48ce-b079-6d76421e809a" />
 
-<p align="center">
-  <i>Effect of sense amplifier activation timing on read latency and available bitline voltage differential.</i>
+<i>Effect of sense amplifier activation timing on read latency and available bitline voltage differential.</i>
 </p>
 
 #### Design Selection
