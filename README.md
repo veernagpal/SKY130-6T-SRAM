@@ -677,6 +677,42 @@ Three configurations with weak access transistors and relatively strong pull-up 
 - Maximising RSNM alone can severely compromise write ability.
 
 
+### 5.3 Design Filtering and Shortlisting
+
+The static sweep results are filtered using the following minimum stability requirements:
+
+| Metric | Minimum Requirement |
+|---|---:|
+| HSNM | 650 mV |
+| RSNM | 350 mV |
+| WTP | 350 mV |
+
+These thresholds are project-specific design constraints chosen to maintain a reasonable balance between hold stability, read stability and write ability.
+
+#### Shortlisted Designs
+
+| Design | PU (µm) | PD (µm) | AX (µm) | HSNM (mV) | RSNM (mV) | WTP (mV) |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2 | 1 | 0.667 | 717.25 | 394.49 | 441.62 |
+| A | 1 | 0.5 | 0.42 | 702.51 | 365.69 | 499.63 |
+| B | 1 | 1 | 0.42 | 706.49 | 473.22 | 376.63 |
+| C | 1 | 1 | 0.667 | 706.49 | 373.54 | 627.62 |
+| D | 1 | 1.5 | 0.667 | 695.10 | 434.80 | 571.62 |
+
+<img width="878" height="612" alt="image" src="https://github.com/user-attachments/assets/e2ccec58-29a3-4351-a30f-1714495a48e2" />
+
+| Design | Primary Advantage |
+|---|---|
+| Baseline | Reference configuration |
+| A | Minimum total transistor width among the shortlisted designs |
+| B | Higher read stability |
+| C | Higher write ability |
+| D | Balance between read stability and write ability |
+
+The Chosen designs are further analysed based on their dynamic performance metrics...
+
+
+
 
 
 
