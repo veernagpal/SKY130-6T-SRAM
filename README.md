@@ -341,6 +341,5 @@ $$
 \displaystyle \frac{k_n'}{k_p'}=\frac{244.04}{49.61}\approx4.92
 $$
 
-This indicates that the NMOS transistor exhibits greater drive strength than a PMOS transistor of identical dimensions under the adopted linear-region approximation.
+This indicates that as expected the NMOS transistor exhibits greater drive strength than a PMOS transistor of identical dimensions under the adopted linear-region approximation.
 
-These effective parameters are used for initial analytical transistor sizing. Since the square-law equations approximate actual MOSFET behaviour, the analytical sizing decisions are subsequently validated through SPICE simulations.
