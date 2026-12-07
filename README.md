@@ -368,3 +368,50 @@ The waveforms demonstrate:
 - Correct bitline discharge during reading.
 - Full-swing complementary sense amplifier outputs during evaluation.
 - Preservation of the stored data following the read operation.
+
+
+### 3.6 Baseline Performance and Power Metrics
+
+The integrated SRAM is characterised to evaluate the delays introduced by the peripheral circuits, overall access latency, energy consumption and standby power.
+
+#### Performance
+
+| Metric | Baseline Result |
+|---|---:|
+| Wordline Driver Rising Propagation Delay | 51.30 ps |
+| Wordline Driver Falling Propagation Delay | 58.96 ps |
+| Wordline Rise Time (10–90%) | 22.36 ps |
+| Wordline Fall Time (90–10%) | 15.83 ps |
+| Bitline Differential Development Time (100 mV) | 18.59 ps |
+| Sense Amplifier Delay | 44.53 ps |
+| Total Read Delay | 544.53 ps |
+| Write Delay (WL_IN to Rising Storage Node) | 133.67 ps |
+| Maximum Read Disturb | 194.15 mV |
+
+The total read delay includes the time between wordline input assertion and sense amplifier activation, followed by the sense amplifier evaluation delay.
+
+#### Energy Consumption and Standby Power
+
+| Metric | Baseline Result |
+|---|---:|
+| Write Cycle Energy | 221.99 fJ |
+| Bitcell Standby Power | 0.588 nW |
+| Peripheral Standby Power | 0.644 nW |
+| Total Standby Power | 1.232 nW |
+
+Energy consumption is calculated by integrating the power drawn from the bitcell and peripheral supply sources.
+
+$$
+E=\int_{t_1}^{t_2}\left[P_{cell}(t)+P_{peri}(t)\right]dt
+$$
+
+#### Optimisation Opportunities
+
+The baseline characterisation identifies the following opportunities for improvement:
+
+- Excessive waiting time before sense amplifier activation.
+- Unnecessarily long read wordline pulses, resulting in excessive bitline discharge.
+- Excessive write enable setup time.
+- Longer write wordline and write enable pulses than required.
+- Conflicting read stability and write ability requirements arising from transistor sizing.
+
