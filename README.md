@@ -279,7 +279,7 @@ A small drain-to-source voltage is applied while sweeping the gate voltage. The 
 
 A similar characterization testbench was made for the PMOS and the following plot was obtained :
 
-![PMOS Transfer Characteristics](figures/pmos_characterisation.png)
+<img width="727" height="678" alt="Screenshot 2026-12-07 080116" src="https://github.com/user-attachments/assets/b73c75d5-cb4c-4d42-80c2-91cfbb8b2d9a" />
 
 *PMOS drain current magnitude versus source-to-gate voltage at a source-to-drain voltage of 0.05 V.*
 
