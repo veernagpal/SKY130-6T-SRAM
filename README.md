@@ -37,7 +37,6 @@
 
 7. Final Design and Results
    - Final Transistor Dimensions and Control Timings
-   - Bidirectional Functional Verification
    - Final Performance and Stability Metrics
    - Baseline vs Optimised Design
    - Comparison with Reference Designs
