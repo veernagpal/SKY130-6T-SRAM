@@ -1,46 +1,40 @@
 
 ## Table of Contents
 
-1. Project Overview
-   - Objectives and Specifications
-   - Tools and Technology
 
-2. SRAM Design and Implementation
-   - Initial Transistor Sizing
-   - Integrated SRAM Schematic
+## Table of Contents
 
-3. Baseline Characterisation
-   - Hold and Read Static Noise Margins
-   - Write Trip Point
-   - Dynamic Read and Write Performance
-   - Minimum Write Pulse Width
-   - Integrated Functional Verification
-   - Baseline Performance and Power Metrics
-
-4. Control Timing Optimisation
-   - Sense Amplifier Enable Timing
-   - Read Wordline Pulse Width
-   - Write Enable Setup Time
-   - Timing Optimisation Results
-
-5. Transistor Sizing Optimisation
-   - Design Space and Sweep Methodology
-   - Static Stability Analysis and Shmoo Plots
-   - Design Filtering and Shortlisting
-   - Dynamic Performance and Power Analysis
-   - Design Trade-offs and Final Selection
-
-6. Sense Amplifier Optimisation
-
-7. Final Design and Results
-   - Final Transistor Dimensions and Control Timings
-   - Final Performance and Stability Metrics
-   - Baseline vs Optimised Design
-
-8. Reproducibility and Future Improvements
-
-9. References
-
+1. [Project Overview](#1-project-overview)
+   - [Objectives and Specifications](#11-objectives-and-specifications)
+   - [Tools and Technology](#12-tools-and-technology)
+2. [SRAM Design and Implementation](#2-sram-design-and-implementation)
+   - [Initial Transistor Sizing](#21-initial-transistor-sizing)
+   - [Integrated SRAM Schematic](#22-integrated-sram-schematic)
+3. [Baseline Characterisation](#3-baseline-characterisation)
+   - [Hold and Read Static Noise Margins](#31-hold-and-read-static-noise-margins)
+   - [Write Trip Point](#32-write-trip-point)
+   - [Dynamic Read and Write Performance](#33-dynamic-read-and-write-performance)
+   - [Minimum Write Pulse Width](#34-minimum-write-pulse-width)
+   - [Integrated Functional Verification](#35-integrated-functional-verification)
+   - [Baseline Performance and Power Metrics](#36-baseline-performance-and-power-metrics)
+4. [Control Timing Optimisation](#4-control-timing-optimisation)
+   - [Sense Amplifier Enable Timing](#41-sense-amplifier-enable-timing)
+   - [Read Wordline Pulse Width](#42-read-wordline-pulse-width)
+   - [Write Enable Setup Time](#43-write-enable-setup-time)
+   - [Timing Optimisation Results](#44-timing-optimisation-results)
+5. [Transistor Sizing Optimisation](#5-transistor-sizing-optimisation)
+   - [Design Space and Sweep Methodology](#51-design-space-and-sweep-methodology)
+   - [Static Stability Analysis and Shmoo Plots](#52-static-stability-analysis-and-shmoo-plots)
+   - [Design Filtering and Shortlisting](#53-design-filtering-and-shortlisting)
+   - [Dynamic Performance and Power Analysis](#54-dynamic-performance-and-power-analysis)
+   - [Design Trade-offs and Final Selection](#55-design-trade-offs-and-final-selection)
+6. [Sense Amplifier Optimisation](#6-sense-amplifier-optimisation)
+7. [Final Design and Results](#7-final-design-and-results)
+   - [Final Transistor Dimensions and Control Timings](#71-final-transistor-dimensions-and-control-timings)
+   - [Final Performance and Stability Metrics](#72-final-performance-and-stability-metrics)
+   - [Baseline vs Optimised Design](#73-baseline-vs-optimised-design)
+8. [Reproducibility and Future Improvements](#8-reproducibility-and-future-improvements)
+9. [References](#9-references)
 
 
 ## 1. Project Overview
