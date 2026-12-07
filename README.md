@@ -34,9 +34,6 @@
    - Design Trade-offs and Final Selection
 
 6. Sense Amplifier Optimisation
-   - Transistor Sizing Sweep
-   - Performance and Energy Trade-offs
-   - Final Configuration
 
 7. Final Design and Results
    - Final Transistor Dimensions and Control Timings
@@ -874,7 +871,31 @@ The selected configuration achieves:
 The selected sense amplifier configuration is integrated with the optimised bitcell to establish the final SRAM design.
 
 
+## 7. Final Design and Results
 
+The final SRAM design combines the optimised control timings, Design D bitcell dimensions and the optimised StrongARM sense amplifier.
+
+### 7.1 Final Transistor Dimensions and Control Timings
+
+| Transistor Group | Initial Width (µm) | Final Width (µm) |
+|---|---:|---:|
+| Bitcell Pull-up | 2 | 1 |
+| Bitcell Pull-down | 1 | 1.5 |
+| Bitcell Access | 0.667 | 0.667 |
+| Sense Amplifier Tail NMOS | 4 | 8 |
+
+All remaining transistor dimensions are unchanged, with a channel length of 0.15 µm throughout the design.
+
+The final control timing configuration is:
+
+| Timing Parameter | Final Value |
+|---|---:|
+| SAE Waiting Time | 80 ps |
+| Read WL_IN High-Level Duration | 50 ps |
+| Write WL_IN High-Level Duration | 100 ps |
+| WE Lead Time | 200 ps |
+| WE High-Level Duration | 500 ps |
+| WL_IN Rise and Fall Durations | 100 ps |
 
 
 
