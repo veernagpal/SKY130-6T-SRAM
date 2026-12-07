@@ -1040,11 +1040,8 @@ Future extensions include PVT characterisation, Monte Carlo mismatch analysis, p
 
 1. N. H. E. Weste and D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Edition, Pearson.
 
-2. [Confronting the Variability Issues Affecting the Performance of Next-Generation SRAM Design](https://doi.org/10.1109/ACCESS.2014.2323233), IEEE Access, 2014.
+2. B. Razavi, [The StrongARM Latch — A Circuit for All Seasons](https://doi.org/10.1109/MSSC.2015.2418155), IEEE Solid-State Circuits Magazine, 2015.
 
-3. [Yield-Driven Near-Threshold SRAM Design](https://tnm.engin.umich.edu/wp-content/uploads/sites/353/2017/12/2010.11.Yield-Driven-Near-Threshold-SRAM.pdf), IEEE Transactions on VLSI Systems, 2010.
-
-4. B. Razavi, [The StrongARM Latch — A Circuit for All Seasons](https://doi.org/10.1109/MSSC.2015.2418155), IEEE Solid-State Circuits Magazine, 2015.
 
 
 
