@@ -627,17 +627,6 @@ Bash scripts automate parameterised netlist generation and Ngspice simulations, 
 
 The extracted metrics are consolidated into CSV files and visualised using Shmoo plots to shortlist stable configurations for further dynamic performance and energy analysis.
 
-```mermaid
-flowchart TD
-    A["27 Transistor Sizing Configurations"] --> B["Bash - Automated Netlist Generation"]
-    B --> C["Ngspice - DC Simulations"]
-    C --> D["AWK - Metric Extraction"]
-    D --> E["CSV Results and Shmoo Plots"]
-    E --> F["Design Filtering and Shortlisting"]
-    F --> G["Dynamic Performance and Energy Analysis"]
-    G --> H["Design Trade-offs and Final Selection"]
-```
-
 
 
 
