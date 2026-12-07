@@ -331,7 +331,7 @@ The minimum successful high-level duration observed in the sweep is 40 ps.
 Accounting for the rising and falling edges, the corresponding pulse width measured between the 50% voltage crossings is:
 
 $$
-t_{WL,50\%}=40+5+5=50\ \mathrm{ps}
+t_{\mathrm{WL,50\%}} = 40 + 5 + 5 = 50~\text{ps}
 $$
 
 Thus, the minimum successful wordline pulse width observed under these simulation conditions is approximately 50 ps.
