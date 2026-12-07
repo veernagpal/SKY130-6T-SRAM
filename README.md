@@ -465,4 +465,125 @@ $$
 **The final cell ratio is subsequently refined through transistor sizing optimisation.**
 
 
+### 5.3 Write Ability Constraints
+
+Unlike the read operation, where the access transistor must not overpower the pull-down transistor, the write operation requires the access transistor to overcome the pull-up transistor and initiate a change in the stored state.
+
+Consider the cell initially storing Q = 1 and QB = 0. To write a logic 0, BL is driven to ground, BLB is driven to VDD, and WL is asserted.
+
+The access transistor M6 attempts to discharge Q, while the pull-up transistor M4 attempts to maintain Q at VDD.
+
+#### Pull-up Ratio
+
+The pull-up ratio (PR) is defined as the ratio of the pull-up transistor strength to the access transistor strength:
+
+$$
+PR=\frac{\beta_{PU}}{\beta_{AX}}
+$$
+
+Substituting the respective transistor strength parameters:
+
+$$
+PR=\frac{k_p'(W_{PU}/L_{PU})}{k_n'(W_{AX}/L_{AX})}
+$$
+
+Since identical channel lengths are used:
+
+$$
+\boxed{PR=\frac{k_p'W_{PU}}{k_n'W_{AX}}}
+$$
+
+A smaller pull-up ratio generally improves write ability.
+
+#### Analytical Write Condition
+
+Let the voltage at Q during the write operation be denoted by $V_X$.
+
+For the cell to switch, the access transistor must be capable of pulling Q below the switching threshold of the opposite inverter.
+
+Initially assuming QB remains approximately at ground, the transistor operating conditions are:
+
+| Parameter | Access (M6) | Pull-up (M4) |
+|---|---|---|
+| Gate-to-source voltage magnitude | VDD | VDD |
+| Drain-to-source voltage magnitude | VX | VDD − VX |
+| Device type | NMOS | PMOS |
+
+Near the inverter switching threshold of 0.87 V, both transistors operate in the linear region under the adopted square-law approximation.
+
+The access transistor current is:
+
+$$
+I_{AX}=\beta_{AX}\left[(V_{DD}-V_{TN})V_X-\frac{V_X^2}{2}\right]
+$$
+
+The pull-up transistor current magnitude is:
+
+$$
+I_{PU}=\beta_{PU}\left[(V_{DD}-|V_{TP}|)(V_{DD}-V_X)-\frac{(V_{DD}-V_X)^2}{2}\right]
+$$
+
+For the access transistor to overcome the pull-up transistor:
+
+$$
+I_{AX}>I_{PU}
+$$
+
+Substituting the transistor current expressions and rearranging:
+
+$$
+\frac{\beta_{AX}}{\beta_{PU}}>\frac{(V_{DD}-|V_{TP}|)(V_{DD}-V_X)-(V_{DD}-V_X)^2/2}{(V_{DD}-V_{TN})V_X-V_X^2/2}
+$$
+
+#### Numerical Estimation
+
+Using the extracted MOSFET parameters and the approximately measured inverter switching threshold:
+
+| Parameter | Value |
+|---|---:|
+| VDD | 1.8 V |
+| VTN | 0.75338 V |
+| Threshold voltage magnitude of PMOS | 0.75479 V |
+| NMOS process transconductance parameter | 244.04 µA/V² |
+| PMOS process transconductance parameter | 49.61 µA/V² |
+| Inverter switching threshold | 0.87 V |
+
+Evaluating the current inequality at the inverter switching threshold gives approximately:
+
+$$
+\frac{\beta_{AX}}{\beta_{PU}}>1.014
+$$
+
+For identical channel lengths:
+
+$$
+\frac{k_n'W_{AX}}{k_p'W_{PU}}>1.014
+$$
+
+Therefore:
+
+$$
+\frac{W_{AX}}{W_{PU}}>1.014\left(\frac{49.61}{244.04}\right)
+$$
+
+$$
+\boxed{\frac{W_{AX}}{W_{PU}}>0.206}
+$$
+
+For an initial pull-up transistor width of 2 µm:
+
+$$
+W_{AX}>0.206\times2
+$$
+
+$$
+\boxed{W_{AX}>0.412\ \mathrm{\mu m}}
+$$
+
+This provides an approximate lower bound for the access transistor width under the adopted analytical model.
+
+**The access transistor width must therefore be selected to satisfy both the read stability and write ability requirements.**
+
+
+
 
