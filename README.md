@@ -104,5 +104,74 @@ flowchart LR
 ```
 
 
+## 2. SRAM Design and Implementation
+
+### 2.1 6T Bitcell Architecture and Operation
+
+The 6T SRAM bitcell consists of two cross-coupled CMOS inverters and two NMOS access transistors. The cross-coupled inverters retain the stored data, while the access transistors provide controlled access to the storage nodes through the complementary bitlines.
+
+<p align="center">
+  <img src="figures/6t_sram_reference.png" width="450">
+</p>
+
+| Operation | Wordline | Bitline Condition |
+|---|---|---|
+| Hold | LOW | Storage nodes isolated from bitlines |
+| Read | HIGH | Initially precharged to VDD |
+| Write | HIGH | Driven to complementary logic levels |
+
+The fundamental sizing trade-off arises from two conflicting requirements:
+
+- **Read stability:** The pull-down transistor must be sufficiently strong relative to the access transistor to minimise read disturb.
+- **Write ability:** The access transistor must be sufficiently strong relative to the pull-up transistor to overwrite the stored data.
+
+### 2.2 Initial Transistor Sizing
+
+The SKY130 NMOS and PMOS devices were characterised using DC simulations at a small drain-to-source voltage magnitude of 50 mV, with a transistor width of 1 µm and channel length of 0.15 µm.
+
+The effective parameters extracted using the linear-region MOSFET current approximation are:
+
+| Parameter | NMOS | PMOS |
+|---|---:|---:|
+| Effective Threshold Voltage Magnitude (V) | 0.7534 | 0.7548 |
+| Effective Process Transconductance Parameter (µA/V²) | 244.04 | 49.61 |
+
+The initial sizing is guided by the cell ratio (CR) and pull-up ratio (PR):
+
+$$
+CR=\frac{\beta_{PD}}{\beta_{AX}}
+$$
+
+$$
+PR=\frac{\beta_{PU}}{\beta_{AX}}
+$$
+
+where the transistor strength parameter is:
+
+$$
+\beta=k'\frac{W}{L}
+$$
+
+A higher cell ratio improves read stability, whereas a lower pull-up ratio improves write ability.
+
+Using the extracted device parameters and the approximate inverter switching threshold of 0.87 V, the square-law current analysis yields the following initial sizing guidelines:
+
+- Target cell ratio of approximately 1.5.
+- Access-to-pull-up width ratio greater than approximately 0.206.
+
+Based on these considerations, the following baseline transistor dimensions are selected:
+
+| Transistor | Width (µm) | Length (µm) |
+|---|---:|---:|
+| Pull-up (PU) | 2.000 | 0.15 |
+| Pull-down (PD) | 1.000 | 0.15 |
+| Access (AX) | 0.667 | 0.15 |
+
+The resulting cell ratio is approximately 1.5, while the access-to-pull-up width ratio is 0.334.
+
+These dimensions serve as the starting point for baseline characterisation and subsequent systematic transistor sizing optimisation.
+
+The analytical calculations are based on simplified long-channel MOSFET equations and are used as sizing guidelines rather than guaranteed stability constraints.
+
 
 
