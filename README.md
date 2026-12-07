@@ -336,3 +336,35 @@ $$
 
 Thus, the minimum successful wordline pulse width observed under these simulation conditions is approximately 50 ps.
 
+
+### 3.5 Integrated Functional Verification
+
+The complete SRAM system is verified through sequential write and read operations under nominal operating conditions.
+
+The simulation sequence consists of five stages:
+
+| Time Interval | Operation |
+|---|---|
+| 0–5 ns | Initial bitline precharge |
+| 5–25 ns | Write operation and data retention |
+| 25–30 ns | Bitline precharge |
+| 30–50 ns | Read operation and sense amplification |
+| After read | Data retention and sense amplifier reset |
+
+During writing, the write driver establishes complementary bitline voltages before wordline assertion.
+
+During reading, the stored data produces a bitline voltage differential, which is converted into full-swing complementary outputs by the StrongARM sense amplifier.
+
+#### Write-1 and Read-1 Verification
+<img width="978" height="536" alt="image" src="https://github.com/user-attachments/assets/e642f174-3f47-4128-bb28-3a524bb23a7f" />
+
+#### Write-0 and Read-0 Verification
+<img width="935" height="525" alt="image" src="https://github.com/user-attachments/assets/775250d3-c0bd-4fae-a6cc-8dbde0ab0937" />
+
+The waveforms demonstrate:
+
+- Correct sequencing of precharge, write enable, wordline and sense amplifier enable signals.
+- Successful write operations for both logic states.
+- Correct bitline discharge during reading.
+- Full-swing complementary sense amplifier outputs during evaluation.
+- Preservation of the stored data following the read operation.
