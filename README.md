@@ -408,12 +408,8 @@ $$
 
 Substituting the current expressions:
 
-$$ 
-CR\left[
-2(V_{DD}-V_{TN})V_X-V_X^2
-\right]
-=
-(V_{DD}-V_{TN}-V_X)^2
+$$
+CR\left[2(V_{DD}-V_{TN})V_X-V_X^2\right]=(V_{DD}-V_{TN}-V_X)^2
 $$
 
 Rearranging:
