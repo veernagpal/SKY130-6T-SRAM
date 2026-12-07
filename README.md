@@ -121,9 +121,7 @@ Using the linear-region MOSFET current equation, the following effective device 
 
 A CMOS inverter with a PMOS width of 2 µm and NMOS width of 1 µm was characterised to establish the switching threshold of the inverters forming the SRAM storage latch.
 
-<p align="center">
-  <img src="figures/inverter_vtc.png" width="600">
-</p>
+<img width="881" height="917" alt="image" src="https://github.com/user-attachments/assets/46fbfd72-8d88-4065-bc57-f2520a2c2f4f" />
 
 <p align="center">
   <i>Voltage transfer characteristic of the CMOS inverter.</i>
