@@ -202,9 +202,7 @@ The SNM is extracted from the butterfly characteristic formed by the voltage tra
 
 The wordline is deasserted, isolating the storage nodes from the bitlines.
 
-<p align="center">
-  <img src="figures/baseline_hsnm.png" width="550">
-</p>
+<img width="610" height="511" alt="image" src="https://github.com/user-attachments/assets/fb0aa3d4-4f8e-451e-bd28-f38237977e49" />
 
 <p align="center">
   <i>Butterfly characteristic under hold conditions.</i>
@@ -214,9 +212,7 @@ The wordline is deasserted, isolating the storage nodes from the bitlines.
 
 Both bitlines are maintained at VDD and the wordline is asserted. The access transistors introduce a voltage disturbance at the storage node holding logic 0.
 
-<p align="center">
-  <img src="figures/baseline_rsnm.png" width="550">
-</p>
+<img width="596" height="500" alt="image" src="https://github.com/user-attachments/assets/6d9c825a-a63d-4b6d-8314-3009f119c1c9" />
 
 <p align="center">
   <i>Butterfly characteristic under read conditions.</i>
