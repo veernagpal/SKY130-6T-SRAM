@@ -617,8 +617,7 @@ The results are visualised using Shmoo plots.
 
 <img width="962" height="338" alt="image" src="https://github.com/user-attachments/assets/5cf48da2-8758-49dc-9b45-7eb484a83f63" />
 
-<img src="figures/hsnm_shmoo.png" width="950">
-</p>
+
 
 HSNM varies between 695.10 mV and 717.25 mV across the design space.
 
@@ -628,8 +627,6 @@ The access transistor width has negligible influence on HSNM because the access 
 
 <img width="965" height="328" alt="image" src="https://github.com/user-attachments/assets/78bfcc8b-00d4-40c9-97f1-890a35ad5aa0" />
 
-<img src="figures/rsnm_shmoo.png" width="950">
-</p>
 
 RSNM varies between 191.89 mV and 545.71 mV.
 
@@ -638,9 +635,6 @@ Increasing the pull-down transistor width or reducing the access transistor widt
 #### Write Trip Point (WTP)
 
 <img width="962" height="332" alt="image" src="https://github.com/user-attachments/assets/26a37a7c-91e1-4a73-ad53-755fb56992dc" />
-
-<img src="figures/wtp_shmoo.png" width="950">
-</p>
 
 The extracted WTP values range from 14.63 mV to 786.63 mV.
 
