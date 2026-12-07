@@ -576,5 +576,22 @@ The overall write latency is measured from the 50% rising transition of WE to th
 The optimisation achieves an approximately 89.35% reduction in overall write latency by eliminating unnecessary bitline preparation time.
 
 
+### 4.4 Timing Optimisation Summary
+
+Control timing optimisation significantly improves SRAM performance and read energy consumption without modifying any transistor dimensions.
+
+| Metric | Original Baseline | Timing-Optimised | Improvement |
+|---|---:|---:|---:|
+| SAE Waiting Time | 500 ps | 80 ps | 84.00% |
+| Total Read Latency | 544.53 ps | 126.14 ps | 76.84% |
+| Read Cycle Energy | 206.34 fJ | 166.69 fJ | 19.22% |
+| WE Lead Time | 3000 ps | 200 ps | 93.33% |
+| Overall Write Latency | 3133.67 ps | 333.68 ps | 89.35% |
+
+<img width="933" height="442" alt="image" src="https://github.com/user-attachments/assets/d9e94d17-26ca-42f5-9e54-12bf40060fd3" />
+
+
+
+
 
 
