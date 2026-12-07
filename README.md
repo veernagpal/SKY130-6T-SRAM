@@ -897,6 +897,8 @@ The final control timing configuration is:
 | WE High-Level Duration | 500 ps |
 | WL_IN Rise and Fall Durations | 100 ps |
 
+The final optimised SRAM successfully passes both write-0/read-0 and write-1/read-1 functional verification sequences under nominal operating conditions (TT, 1.8 V, 27 °C).
+
 
 
 
