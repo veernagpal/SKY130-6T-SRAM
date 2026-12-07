@@ -591,6 +591,53 @@ Control timing optimisation significantly improves SRAM performance and read ene
 <img width="933" height="442" alt="image" src="https://github.com/user-attachments/assets/d9e94d17-26ca-42f5-9e54-12bf40060fd3" />
 
 
+## 5. Transistor Sizing Optimisation
+
+Following control timing optimisation, the bitcell transistor dimensions are optimised to improve stability and performance while evaluating the associated energy and sizing trade-offs.
+
+The optimised control timings and peripheral transistor dimensions are held constant throughout this stage.
+
+### 5.1 Design Space and Sweep Methodology
+
+A joint parameter sweep is performed across the pull-up (PU), pull-down (PD) and access (AX) transistor widths.
+
+| Transistor Group | Width Values (µm) | Baseline Width (µm) |
+|---|---|---:|
+| Pull-up (PU) | 1, 2, 2.5 | 2 |
+| Pull-down (PD) | 0.5, 1, 1.5 | 1 |
+| Access (AX) | 0.42, 0.667, 1 | 0.667 |
+
+The channel length is maintained at 0.15 µm for all transistors.
+
+The total number of configurations evaluated is:
+
+$$
+N = 3 \times 3 \times 3 = 27
+$$
+
+Joint sizing allows the combined effects of transistor strengths on SRAM stability and performance to be investigated.
+
+#### Automated Simulation Methodology
+
+Bash scripts automate parameterised netlist generation and Ngspice simulations, while AWK routines extract the following static stability metrics:
+
+- Hold Static Noise Margin (HSNM)
+- Read Static Noise Margin (RSNM)
+- Write Trip Point (WTP)
+
+The extracted metrics are consolidated into CSV files and visualised using Shmoo plots to shortlist stable configurations for further dynamic performance and energy analysis.
+
+```mermaid
+flowchart TD
+    A["27 Transistor Sizing Configurations"] --> B["Bash - Automated Netlist Generation"]
+    B --> C["Ngspice - DC Simulations"]
+    C --> D["AWK - Metric Extraction"]
+    D --> E["CSV Results and Shmoo Plots"]
+    E --> F["Design Filtering and Shortlisting"]
+    F --> G["Dynamic Performance and Energy Analysis"]
+    G --> H["Design Trade-offs and Final Selection"]
+```
+
 
 
 
