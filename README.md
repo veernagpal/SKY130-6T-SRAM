@@ -899,6 +899,101 @@ The final control timing configuration is:
 The final optimised SRAM successfully passes both write-0/read-0 and write-1/read-1 functional verification sequences under nominal operating conditions (TT, 1.8 V, 27 °C).
 
 
+### 7.2 Final Performance and Stability Metrics
+
+The final optimised SRAM is characterised under nominal operating conditions (TT, 1.8 V, 27 °C).
+
+#### Static Stability
+
+| Metric | Final Value |
+|---|---:|
+| Hold Static Noise Margin (HSNM) | 695.100 mV |
+| Read Static Noise Margin (RSNM) | 434.804 mV |
+| Write Trip Point (WTP) | 571.624 mV |
+
+#### Wordline Driver Performance
+
+| Metric | Write-0 / Read-0 | Write-1 / Read-1 |
+|---|---:|---:|
+| WL Rising Propagation Delay (ps) | 51.301 | 51.301 |
+| WL Falling Propagation Delay (ps) | 58.972 | 58.972 |
+| WL Rise Time (ps) | 22.536 | 22.539 |
+| WL Fall Time (ps) | 15.828 | 15.827 |
+| Actual Write WL Pulse Width (ps) | 207.671 | 207.671 |
+| Actual Read WL Pulse Width (ps) | 157.473 | 157.472 |
+
+#### Dynamic Performance
+
+| Metric | Write-0 / Read-0 | Write-1 / Read-1 |
+|---|---:|---:|
+| Bitline Write Setup Time (ps) | 111.494 | 109.111 |
+| Cell Write Rising Transition Delay (ps) | 65.955 | 65.949 |
+| Cell Write Falling Transition Delay (ps) | 39.242 | 39.229 |
+| Overall Write Delay (ps) | 317.257 | 317.251 |
+| Bitline Differential Development Time to 100 mV (ps) | 18.003 | 18.029 |
+| Bitline Differential at SAE Assertion (mV) | 208.452 | 207.879 |
+| Sense Amplifier Delay (ps) | 38.181 | 38.197 |
+| Overall Read Delay (ps) | 118.181 | 118.197 |
+| Maximum Read Disturb (mV) | 131.596 | 131.729 |
+
+#### Energy Consumption
+
+| Metric (fJ) | Write-0 / Read-0 | Write-1 / Read-1 |
+|---|---:|---:|
+| Bitcell Write Energy | 20.629 | 20.627 |
+| Peripheral Write Energy | 186.735 | 186.578 |
+| Total Write Energy | 207.363 | 207.205 |
+| Bitcell Read Energy | 0.014 | 0.014 |
+| Peripheral Read Energy | 181.306 | 181.349 |
+| Total Read Energy | 181.320 | 181.363 |
+
+#### Standby Power
+
+| Metric (nW) | Write-0 / Read-0 | Write-1 / Read-1 |
+|---|---:|---:|
+| Bitcell Standby Power | 0.5827 | 0.5827 |
+| Peripheral Standby Power | 0.6393 | 1.2167 |
+| Total Standby Power | 1.2220 | 1.7994 |
+
+
+### 7.3 Baseline vs Optimised Design
+
+The final SRAM design incorporates control timing optimisation, bitcell transistor sizing and sense amplifier sizing. The cumulative improvements over the original baseline are summarised below.
+
+| Metric | Original Baseline | Final Optimised Design | Change |
+|---|---:|---:|---:|
+| HSNM (mV) | 717.25 | 695.10 | −3.09% |
+| RSNM (mV) | 394.49 | 434.80 | +10.22% |
+| WTP (mV) | 441.62 | 571.62 | +29.44% |
+| Read Delay (ps) | 544.53 | 118.18 | −78.30% |
+| Write Delay (ps) | 3133.67 | 317.26 | −89.88% |
+| Read Energy* (fJ) | 206.34 | 181.32 | −12.12% |
+| Write Energy (fJ) | 221.99 | 207.36 | −6.59% |
+| Read Disturb (mV) | 194.15 | 131.60 | −32.22% |
+| Standby Power (nW) | 1.2315 | 1.2220 | −0.77% |
+| Total Bitcell Width (µm) | 7.334 | 6.334 | −13.64% |
+
+The comparison uses the nominal write-0/read-0 sequence for consistency. Read delay is measured from WL_IN assertion to sense amplifier output resolution, while write delay is measured from WE assertion to the rising storage node transition, using 50% voltage crossings.
+
+<img width="1580" height="877" alt="image" src="https://github.com/user-attachments/assets/e3d773ea-5bfc-4e3c-8451-329bd396baac" />
+
+<img src="figures/final_latency_comparison.png" width="800">
+</p>
+
+<img width="1580" height="894" alt="image" src="https://github.com/user-attachments/assets/050c4e1b-4652-41e0-a76c-43ba6122e954" />
+
+<img src="figures/final_energy_comparison.png" width="800">
+</p>
+
+<img width="1580" height="877" alt="image" src="https://github.com/user-attachments/assets/7ce1361f-c8b9-48cd-9118-6d031a6e1207" />
+
+<img src="figures/final_stability_comparison.png" width="800">
+</p>
+
+Control timing optimisation contributes the largest reduction in access latency by eliminating unnecessary waiting periods.
+
+Bitcell sizing improves read stability and write ability while reducing read disturb and total transistor width. Sense amplifier sizing further reduces read latency at the expense of increased read energy relative to the timing-optimised baseline.
+
 
 
 
