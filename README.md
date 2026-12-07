@@ -270,6 +270,7 @@ A small drain-to-source voltage is applied while sweeping the gate voltage. The 
 
 *NMOS characterisation testbench designed in Xschem.*
 
+
 <img width="720" height="656" alt="image" src="https://github.com/user-attachments/assets/9bf4c45b-c2a9-4a02-b1d8-f85d2e31727e" />
 
 *NMOS drain current versus gate-to-source voltage at a drain-to-source voltage of 0.05 V.*
