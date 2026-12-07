@@ -526,4 +526,55 @@ The corresponding wordline timing characteristics are:
 The selected configuration achieves a 19.22% reduction in read energy without any read latency penalty.
 
 
+### 4.3 Write Enable Setup Time Optimisation
+
+Before asserting the wordline during a write operation, the write driver must establish the required complementary bitline voltages.
+
+In the baseline design, WE is asserted 3 ns before WL_IN. This introduces unnecessary latency if the bitlines settle much earlier.
+
+#### Bitline Setup Time Measurement
+
+The bitline setup time is measured from the 50% rising transition of WE to the point at which the discharging bitline reaches 10% of VDD.
+
+At the nominal supply voltage:
+
+$$
+V_{\mathrm{BL,target}}=0.1V_{DD}=0.18~\text{V}
+$$
+
+The measured bitline setup time is approximately 111.45 ps.
+
+Based on this measurement, the WE lead time is reduced from 3 ns to 200 ps, providing additional settling time before wordline input assertion.
+
+#### Optimised Control Timing
+
+| Parameter | Baseline | Optimised |
+|---|---:|---:|
+| WE Assertion Start | 7 ns | 9.8 ns |
+| WL_IN Assertion Start | 10 ns | 10 ns |
+| WE Lead Time | 3000 ps | 200 ps |
+
+<img width="525" height="617" alt="image" src="https://github.com/user-attachments/assets/fd9a4476-338e-4c45-ae5f-e9e7d795d21d" />
+
+<i>Measurement of bitline setup time following write enable assertion.</i>
+</p>
+
+<img width="942" height="503" alt="image" src="https://github.com/user-attachments/assets/1aedb7de-7fe8-4eb9-a91e-6dd9bde9e84e" />
+
+<i>Successful write operation with reduced write enable lead time.</i>
+</p>
+
+#### Improvement
+
+The overall write latency is measured from the 50% rising transition of WE to the 50% rising transition of the storage node.
+
+| Metric | Baseline | Optimised |
+|---|---:|---:|
+| WE Lead Time | 3000 ps | 200 ps |
+| Overall Write Latency | 3133.67 ps | 333.68 ps |
+
+The optimisation achieves an approximately 89.35% reduction in overall write latency by eliminating unnecessary bitline preparation time.
+
+
+
 
