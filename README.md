@@ -311,3 +311,28 @@ Both read and write operations are verified for complementary logic states.
 These measurements establish the intrinsic bitcell performance. The complete read and write latencies, including peripheral circuitry, are evaluated separately.
 
 
+### 3.4 Minimum Write Pulse Width
+
+The minimum wordline pulse width required for a successful write operation is investigated by progressively reducing the duration of the wordline pulse while maintaining complementary bitline voltages.
+
+The wordline rise and fall times are each set to 10 ps for this experiment.
+
+An initial coarse sweep is followed by a finer sweep near the transition between successful and unsuccessful write operations.
+
+| WL High-Level Duration | Write Result |
+|---:|---|
+| 100 ps | PASS |
+| 40 ps | PASS |
+| 39 ps | FAIL |
+| 30 ps | FAIL |
+
+The minimum successful high-level duration observed in the sweep is 40 ps.
+
+Accounting for the rising and falling edges, the corresponding pulse width measured between the 50% voltage crossings is:
+
+$$
+t_{WL,50\%}=40+5+5=50\ \mathrm{ps}
+$$
+
+Thus, the minimum successful wordline pulse width observed under these simulation conditions is approximately 50 ps.
+
