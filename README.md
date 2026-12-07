@@ -186,3 +186,67 @@ Each bitline is loaded with a 20 fF capacitor to model an assumed capacitive loa
 </p>
 
 
+## 3. Baseline Characterisation
+
+The initial SRAM design is characterised under nominal operating conditions (TT, 1.8 V, 27 °C) to establish a reference for subsequent optimisation.
+
+Both static stability and dynamic performance are evaluated.
+
+### 3.1 Hold and Read Static Noise Margins
+
+Static Noise Margin (SNM) quantifies the maximum DC noise voltage that the SRAM cell can tolerate without losing its stored state.
+
+The SNM is extracted from the butterfly characteristic formed by the voltage transfer characteristics of the two cross-coupled inverters. It corresponds to the side length of the largest square that fits within the smaller lobe of the butterfly curve.
+
+#### Hold Static Noise Margin (HSNM)
+
+The wordline is deasserted, isolating the storage nodes from the bitlines.
+
+<p align="center">
+  <img src="figures/baseline_hsnm.png" width="550">
+</p>
+
+<p align="center">
+  <i>Butterfly characteristic under hold conditions.</i>
+</p>
+
+#### Read Static Noise Margin (RSNM)
+
+Both bitlines are maintained at VDD and the wordline is asserted. The access transistors introduce a voltage disturbance at the storage node holding logic 0.
+
+<p align="center">
+  <img src="figures/baseline_rsnm.png" width="550">
+</p>
+
+<p align="center">
+  <i>Butterfly characteristic under read conditions.</i>
+</p>
+
+#### SNM Extraction
+
+The butterfly curves are rotated by 45 degrees using the coordinate transformation:
+
+$$
+u=\frac{V_{QB}-V_Q}{\sqrt{2}}
+$$
+
+$$
+v=\frac{V_{QB}+V_Q}{\sqrt{2}}
+$$
+
+The maximum separation between the rotated curves is determined for each lobe. The smaller of these two maximum separations is divided by √2 to obtain the SNM.
+
+#### Results
+
+| Metric | Baseline Result |
+|---|---:|
+| HSNM | 717.25 mV |
+| RSNM | 394.49 mV |
+| Reduction in SNM during read | 45.0% |
+
+The reduction in noise margin during reading results from contention between the access and pull-down transistors.
+
+Improving RSNM without excessively compromising write ability is therefore a major objective of the subsequent transistor sizing optimisation.
+
+
+
