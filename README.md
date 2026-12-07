@@ -415,3 +415,68 @@ The baseline characterisation identifies the following opportunities for improve
 - Longer write wordline and write enable pulses than required.
 - Conflicting read stability and write ability requirements arising from transistor sizing.
 
+
+## 4. Control Timing Optimisation
+
+Before modifying the transistor dimensions, the control timings of the integrated SRAM are optimised to eliminate unnecessary delays and reduce energy consumption.
+
+The original bitcell and peripheral transistor dimensions are retained throughout this stage, allowing the effects of timing optimisation to be evaluated independently.
+
+### 4.1 Sense Amplifier Enable Timing
+
+In the baseline design, the sense amplifier is enabled 500 ps after the assertion of the wordline input. This introduces a significant waiting time into the overall read latency.
+
+Reducing this waiting time allows earlier sensing, but also reduces the bitline voltage differential available to the sense amplifier.
+
+The total read delay is defined as:
+
+$$
+t_{\mathrm{read}}=t_{\mathrm{wait}}+t_{\mathrm{SA}}
+$$
+
+where:
+
+- Waiting time: WL_IN rising to SAE rising.
+- Sense amplifier delay: SAE rising to the falling sense amplifier output.
+- Total read delay: WL_IN rising to the falling sense amplifier output.
+
+All timing measurements use the corresponding 50% voltage crossings.
+
+#### Sweep Results
+
+The SAE waiting time is progressively reduced while retaining the original transistor dimensions and remaining control timings.
+
+| SAE Waiting Time (ps) | Bitline Differential at SAE (mV) | SA Delay (ps) | Total Read Delay (ps) | Result |
+|---:|---:|---:|---:|---|
+| 500 | 1839.67 | 44.53 | 544.53 | PASS |
+| 200 | 1166.09 | 44.70 | 244.70 | PASS |
+| 150 | 816.74 | 44.86 | 194.86 | PASS |
+| 100 | 375.59 | 45.41 | 145.41 | PASS |
+| 80 | 193.25 | 46.14 | 126.14 | PASS |
+| 60 | 23.22 | 47.53 | 107.53 | PASS |
+
+<p align="center">
+  <img src="figures/sae_timing_sweep.png" width="750">
+</p>
+
+<p align="center">
+  <i>Effect of sense amplifier activation timing on read latency and available bitline voltage differential.</i>
+</p>
+
+#### Design Selection
+
+Although the 60 ps waiting time achieves the lowest read latency, the available bitline differential is only 23.22 mV.
+
+Increasing the waiting time to 80 ps provides a substantially larger differential of 193.25 mV at the expense of approximately 18.62 ps in additional read latency.
+
+Therefore, an SAE waiting time of 80 ps is selected as a nominal design compromise.
+
+| Metric | Baseline | Optimised |
+|---|---:|---:|
+| SAE Waiting Time | 500 ps | 80 ps |
+| Total Read Delay | 544.53 ps | 126.14 ps |
+
+The resulting reduction in total read delay is approximately 76.84%.
+
+The selected timing provides greater nominal sensing headroom than the 60 ps configuration. Robustness against process variation and sense amplifier mismatch has not been evaluated.
+
