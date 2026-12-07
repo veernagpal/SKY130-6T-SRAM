@@ -58,6 +58,8 @@
 
 This project presents the schematic-level design and optimisation of a single 6T SRAM bitcell with the associated peripheral circuitry required for read and write operations.
 
+<img width="862" height="650" alt="image" src="https://github.com/user-attachments/assets/9ace561e-1cc6-4fb4-825f-955e8526801c" />
+
 The design is implemented using the SKY130 process technology and characterised through SPICE simulations. Starting from a baseline design, a systematic optimisation workflow is adopted to improve performance and stability while evaluating the associated energy and transistor sizing trade-offs.
 
 The project involves three major optimisations:
