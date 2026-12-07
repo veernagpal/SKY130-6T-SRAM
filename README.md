@@ -712,6 +712,92 @@ These thresholds are project-specific design constraints chosen to maintain a re
 The Chosen designs are further analysed based on their dynamic performance metrics...
 
 
+### 5.4 Dynamic Performance and Power Analysis
+
+The shortlisted configurations are evaluated through transient simulations using identical peripheral circuitry, bitline capacitances and optimised control timings.
+
+Bash automates the generation of individual SPICE netlists and execution of simulations, while Ngspice measurement routines extract the performance and energy metrics.
+
+#### Static Stability Comparison
+
+| Metric (mV) | Baseline | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| HSNM | 717.25 | 702.51 | 706.49 | 706.49 | 695.10 |
+| RSNM | 394.49 | 365.69 | 473.22 | 373.54 | 434.80 |
+| WTP | 441.62 | 499.63 | 376.63 | 627.62 | 571.62 |
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/8a515f22-882d-4af7-bb63-ed90624cc84f" />
+
+<img src="figures/shortlisted_static_metrics.png" width="800">
+</p>
+
+#### Read and Write Performance
+
+| Metric (ps) | Baseline | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| Read Delay | 126.17 | 127.68 | 126.98 | 126.18 | 125.99 |
+| Write Delay | 333.68 | 312.13 | 340.54 | 304.07 | 317.26 |
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/6f5fa11d-5306-4cb8-82cd-aeaec70a1c09" />
+
+<img src="figures/shortlisted_latency.png" width="800">
+</p>
+
+#### Energy Consumption
+
+| Metric (fJ) | Baseline | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| Read Energy | 166.70 | 140.16 | 146.43 | 166.69 | 172.34 |
+| Write Energy | 222.02 | 189.39 | 203.73 | 197.63 | 207.40 |
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/6bb40151-5089-4d2d-b463-67c0209031e5" />
+
+<img src="figures/shortlisted_energy.png" width="800">
+</p>
+
+#### Read Disturb
+
+| Metric (mV) | Baseline | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| Maximum Read Disturb | 195.12 | 258.47 | 128.15 | 195.74 | 131.79 |
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/b924e6a8-fbaa-4fd1-bdaf-213bdd3b26c5" />
+
+<img src="figures/shortlisted_read_disturb.png" width="800">
+</p>
+
+#### Standby Power
+
+| Metric (nW) | Baseline | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| Standby Power | 1.2315 | 1.2260 | 1.2262 | 1.2263 | 1.2263 |
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/cd7840aa-d5ac-4895-9118-ca463e5e7f75" />
+
+<img src="figures/shortlisted_standby.png" width="800">
+</p>
+
+#### Relative Bitcell Size
+
+The total bitcell transistor width is used as a relative sizing metric because physical layout is outside the scope of this project.
+
+$$
+W_{\mathrm{total}}=2(W_{PU}+W_{PD}+W_{AX})
+$$
+
+| Metric | Baseline | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| Total Width (µm) | 7.334 | 3.840 | 4.840 | 5.334 | 6.334 |
+| Width Reduction (%) | — | 47.64 | 34.01 | 27.27 | 13.64 |
+
+![Uploading image.png…]()
+
+<img src="figures/shortlisted_width.png" width="800">
+</p>
+
+All configurations successfully complete the nominal write-0 and read-0 verification sequence.
+
+
 
 
 
