@@ -39,12 +39,8 @@
    - Final Transistor Dimensions and Control Timings
    - Final Performance and Stability Metrics
    - Baseline vs Optimised Design
-   - Comparison with Reference Designs
 
 8. Reproducibility and Future Improvements
-   - Repository Organisation
-   - Simulation Instructions
-   - Limitations and Future Work
 
 9. References
 
