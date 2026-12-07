@@ -267,6 +267,7 @@ A small drain-to-source voltage is applied while sweeping the gate voltage. The 
 #### NMOS Characterisation
 
 <img width="581" height="572" alt="image" src="https://github.com/user-attachments/assets/ae405063-f17a-496b-b09e-4061e3a5b805" />
+
 *NMOS characterisation testbench designed in Xschem.*
 
 ![NMOS Transfer Characteristics](figures/nmos_characterisation.png)
