@@ -266,7 +266,48 @@ To extract the WTP:
 A higher WTP indicates better write ability, since a smaller reduction in bitline voltage is sufficient to flip the stored state.
 
 
+### 3.3 Dynamic Read and Write Performance
 
+Transient simulations are performed to evaluate the read and write behaviour of the baseline bitcell under nominal operating conditions.
 
+#### Dynamic Read
+
+Both bitlines are initially precharged to VDD. After disabling precharge, the wordline is asserted, causing one of the bitlines to discharge according to the stored data.
+
+<img width="972" height="457" alt="image" src="https://github.com/user-attachments/assets/65a0cb52-414c-4519-a1ae-4d78490ea549" />
+
+<i>Bitline discharge and storage node disturbance during a read operation.</i>
+</p>
+
+The intrinsic read delay is measured from the 50% rising transition of WL to the development of a 100 mV bitline voltage differential.
+
+| Parameter | Result |
+|---|---:|
+| Bitline Capacitance | 20 fF per bitline |
+| Intrinsic Read Delay | 24.86 ps |
+| Maximum Read Disturb | 192.07 mV |
+| Read Cycle Energy | 73.54 fJ |
+
+The stored data remains unchanged despite the temporary voltage disturbance at the storage node holding logic 0.
+
+#### Dynamic Write
+
+Complementary voltages are applied to the bitlines, and the wordline is asserted to overwrite the stored data.
+
+<img width="985" height="436" alt="image" src="https://github.com/user-attachments/assets/0c316785-5ed6-4414-9585-debba8615c38" />
+
+<i>Successful write-1 and write-0 operations.</i>
+</p>
+
+The intrinsic write delay is measured from the 50% rising transition of WL to the 50% transition of the storage nodes.
+
+| Parameter | Result |
+|---|---:|
+| Storage Node Rising Delay | 85.95 ps |
+| Storage Node Falling Delay | 66.08 ps |
+
+Both read and write operations are verified for complementary logic states.
+
+These measurements establish the intrinsic bitcell performance. The complete read and write latencies, including peripheral circuitry, are evaluated separately.
 
 
