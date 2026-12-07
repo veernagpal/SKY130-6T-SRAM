@@ -849,6 +849,31 @@ Despite these modest trade-offs, Design D achieves substantial improvements in r
 Design D is therefore selected for subsequent optimisation.
 
 
+## 6. Sense Amplifier Optimisation
+
+Following bitcell optimisation, the StrongARM sense amplifier is further optimised to reduce read latency.
+
+Five transistor sizing configurations are evaluated while retaining Design D and the optimised control timings.
+
+| Configuration | Input NMOS (µm) | Tail NMOS (µm) | Regenerative NMOS (µm) | Regenerative PMOS (µm) | SA Delay (ps) | Read Delay (ps) | Read Energy (fJ) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Existing | 2 | 4 | 2 | 2 | 45.99 | 125.99 | 172.34 |
+| A | 4 | 4 | 2 | 2 | 48.51 | 128.51 | 191.25 |
+| **B** | **2** | **8** | **2** | **2** | **38.18** | **118.18** | **181.32** |
+| C | 2 | 4 | 4 | 2 | 50.01 | 130.01 | 190.93 |
+| D | 2 | 4 | 2 | 4 | 50.64 | 130.64 | 182.37 |
+
+Configuration B is selected. Increasing the tail NMOS width from 4 µm to 8 µm strengthens the discharge path during evaluation, accelerating the sensing operation.
+
+The selected configuration achieves:
+
+- **16.98% reduction in sense amplifier delay.**
+- **6.20% reduction in overall read latency.**
+- 5.21% increase in read energy. (A reasonable tradeoff)
+
+The selected sense amplifier configuration is integrated with the optimised bitcell to establish the final SRAM design.
+
+
 
 
 
