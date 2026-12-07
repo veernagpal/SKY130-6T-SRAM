@@ -204,7 +204,7 @@ The wordline is deasserted, isolating the storage nodes from the bitlines.
 
 <img width="610" height="511" alt="image" src="https://github.com/user-attachments/assets/fb0aa3d4-4f8e-451e-bd28-f38237977e49" />
 
-<p align="center">
+
   <i>Butterfly characteristic under hold conditions.</i>
 </p>
 
@@ -214,7 +214,7 @@ Both bitlines are maintained at VDD and the wordline is asserted. The access tra
 
 <img width="596" height="500" alt="image" src="https://github.com/user-attachments/assets/6d9c825a-a63d-4b6d-8314-3009f119c1c9" />
 
-<p align="center">
+
   <i>Butterfly characteristic under read conditions.</i>
 </p>
 
