@@ -343,3 +343,130 @@ $$
 
 This indicates that as expected the NMOS transistor exhibits greater drive strength than a PMOS transistor of identical dimensions under the adopted linear-region approximation.
 
+
+### 5.2 Read Stability Constraints
+
+The read operation introduces a voltage disturbance at the storage node holding logic 0 due to contention between the access and pull-down transistors.
+
+Consider the initial state Q = 1 and QB = 0, with both bitlines precharged to VDD.
+
+When WL is asserted, a discharge path is established from BLB to ground through M5 and M1. The voltage developed at QB depends on the relative strengths of these two transistors.
+
+#### Cell Ratio
+
+The cell ratio (CR) is defined as the ratio of the pull-down transistor strength to the access transistor strength:
+
+$$
+CR=\frac{\beta_{PD}}{\beta_{AX}}
+$$
+
+where the transistor strength parameter is given by:
+
+$$
+\beta=k_n'\frac{W}{L}
+$$
+
+Since both transistors are NMOS devices with identical channel lengths, the cell ratio simplifies to:
+
+$$
+\boxed{CR=\frac{W_{PD}}{W_{AX}}}
+$$
+
+#### Analytical Estimation of Read Disturb
+
+Let the disturbed voltage at QB be denoted by $V_X$.
+
+Assuming the bitline remains approximately at VDD during the initial stage of the read operation:
+
+| Parameter | Pull-down (M1) | Access (M5) |
+|---|---|---|
+| Gate-to-source voltage | VDD | VDD − VX |
+| Drain-to-source voltage | VX | VDD − VX |
+| Operating region | Linear | Saturation |
+
+Using the long-channel MOSFET current equations, the pull-down current is:
+
+$$
+I_{PD}=\beta_{PD}
+\left[
+(V_{DD}-V_{TN})V_X-\frac{V_X^2}{2}
+\right]
+$$
+
+The access transistor current is:
+
+$$
+I_{AX}=\frac{\beta_{AX}}{2}
+(V_{DD}-V_X-V_{TN})^2
+$$
+
+Under the quasi-static approximation, the currents through the two transistors are equal:
+
+$$
+I_{PD}=I_{AX}
+$$
+
+Substituting the current expressions:
+
+$$
+CR\left[
+2(V_{DD}-V_{TN})V_X-V_X^2
+\right]
+=
+(V_{DD}-V_{TN}-V_X)^2
+$$
+
+Rearranging:
+
+$$
+V_X^2-2(V_{DD}-V_{TN})V_X+
+\frac{(V_{DD}-V_{TN})^2}{1+CR}=0
+$$
+
+Solving the quadratic equation and selecting the physically relevant root:
+
+$$
+\boxed{
+V_X=(V_{DD}-V_{TN})
+\left(1-\sqrt{\frac{CR}{1+CR}}\right)
+}
+$$
+
+This expression demonstrates that increasing the cell ratio reduces the voltage disturbance at the storage node.
+
+#### Initial Cell Ratio Selection
+
+Using the extracted NMOS threshold voltage from Section 5.1:
+
+$$
+V_{TN}=0.75338\ \mathrm{V}
+$$
+
+At the nominal supply voltage:
+
+$$
+V_{DD}=1.8\ \mathrm{V}
+$$
+
+The estimated read disturb for different cell ratios is:
+
+| Cell Ratio | Estimated Read Disturb |
+|---:|---:|
+| 1.0 | 306.55 mV |
+| 1.5 | 235.91 mV |
+| 2.0 | 192.06 mV |
+| 2.5 | 162.08 mV |
+| 3.0 | 140.22 mV |
+
+Although a higher cell ratio improves read stability, excessively weakening the access transistor can degrade write ability and bitline discharge performance.
+
+Therefore, a cell ratio of approximately 1.5 is adopted as the initial design choice.
+
+$$
+\boxed{CR_{\mathrm{initial}}\approx1.5}
+$$
+
+**The final cell ratio is subsequently refined through transistor sizing optimisation.**
+
+
+
