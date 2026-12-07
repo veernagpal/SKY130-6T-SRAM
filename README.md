@@ -294,7 +294,7 @@ The stored data remains unchanged despite the temporary voltage disturbance at t
 
 Complementary voltages are applied to the bitlines, and the wordline is asserted to overwrite the stored data.
 
-<img width="985" height="436" alt="image" src="https://github.com/user-attachments/assets/0c316785-5ed6-4414-9585-debba8615c38" />
+<img width="927" height="435" alt="image" src="https://github.com/user-attachments/assets/84c05799-d511-4477-8b65-3f2806da6cd5" />
 
 <i>Successful write-1 and write-0 operations.</i>
 </p>
