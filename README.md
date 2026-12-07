@@ -798,6 +798,56 @@ $$
 All configurations successfully complete the nominal write-0 and read-0 verification sequence.
 
 
+### 5.5 Design Trade-offs and Final Selection
+
+The shortlisted configurations offer different advantages depending on the design priority.
+
+| Design | Primary Advantage | Reason | Limitation | Reason |
+|---|---|---|---|---|
+| A | Lowest energy consumption and transistor width | Smaller transistors reduce parasitic capacitance and switching energy | Highest read disturb | Weak pull-down transistors are less effective at maintaining the logic-0 storage node |
+| B | Highest read stability and lowest read disturb | Smaller access transistors increase the cell ratio | Lower write ability and highest write latency | Weak access transistors struggle to overcome the pull-up transistors during writing |
+| C | Highest write ability and lowest write latency | Weaker pull-up transistors and wider access transistors facilitate storage node switching | Lower read stability than B and D | Lower cell ratio allows greater read disturb |
+| D | Balanced read stability, write ability and performance | Stronger pull-down and weaker pull-up transistors improve both read stability and write ability | Lower HSNM and higher read energy than the baseline | Altered inverter strength balance reduces HSNM, while stronger pull-down transistors promote bitline discharge |
+
+#### Final Design Selection
+
+Design D is selected because it provides a favourable balance between read stability, write ability and dynamic performance.
+
+Compared with the timing-optimised baseline, the pull-up width is reduced from 2 µm to 1 µm, while the pull-down width is increased from 1 µm to 1.5 µm. The access transistor width remains unchanged.
+
+| Transistor | Baseline Width (µm) | Design D Width (µm) |
+|---|---:|---:|
+| Pull-up | 2 | 1 |
+| Pull-down | 1 | 1.5 |
+| Access | 0.667 | 0.667 |
+
+The stronger pull-down transistors improve read stability and reduce read disturb, while the weaker pull-up transistors improve write ability by reducing contention during writing.
+
+#### Improvement over Timing-Optimised Baseline
+
+| Metric | Baseline | Design D | Change |
+|---|---:|---:|---:|
+| HSNM (mV) | 717.25 | 695.10 | −3.09% |
+| RSNM (mV) | 394.49 | 434.80 | +10.22% |
+| WTP (mV) | 441.62 | 571.62 | +29.44% |
+| Read Delay (ps) | 126.17 | 125.99 | −0.14% |
+| Write Delay (ps) | 333.68 | 317.26 | −4.92% |
+| Read Energy (fJ) | 166.70 | 172.34 | +3.39% |
+| Write Energy (fJ) | 222.02 | 207.40 | −6.58% |
+| Read Disturb (mV) | 195.12 | 131.79 | −32.45% |
+| Standby Power (nW) | 1.2315 | 1.2263 | −0.42% |
+| Total Bitcell Width (µm) | 7.334 | 6.334 | −13.64% |
+
+#### Associated Trade-offs
+
+The stronger NMOS and weaker PMOS transistors are expected to shift the inverter switching threshold towards a lower voltage, resulting in less balanced inverter noise margins and explaining the observed reduction in HSNM.
+
+The increase in read energy is consistent with stronger pull-down transistors promoting greater bitline discharge during the fixed read pulse, increasing the energy required for subsequent precharging.
+
+Despite these modest trade-offs, Design D achieves substantial improvements in read stability, write ability and read disturb while reducing write latency, write energy and total transistor width.
+
+Design D is therefore selected for subsequent optimisation.
+
 
 
 
