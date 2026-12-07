@@ -1,0 +1,103 @@
+** sch_path: /mnt/c/Users/veern/Desktop/Veer/NITK_ECE_BTech/Projects/SRAM/schematics/sram_6t.sch
+**.subckt sram_6t
+XM1 q qb net1 net1 sky130_fd_pr__pfet_01v8 L=0.15 W={WPU} nf=1 ad='int((1 + 1)/2) * {WPU} / 1 * 0.29' as='int((1 + 2)/2) * {WPU} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WPU} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WPU} / 1 + 0.29)' nrd='0.29 / {WPU} ' nrs='0.29 / {WPU} ' sa=0
++ sb=0 sd=0 mult=1
+XM2 q qb 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WPD} nf=1 ad='int((1 + 1)/2) * {WPD} / 1 * 0.29' as='int((1 + 2)/2) * {WPD} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WPD} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WPD} / 1 + 0.29)' nrd='0.29 / {WPD} ' nrs='0.29 / {WPD} ' sa=0
++ sb=0 sd=0 mult=1
+XM3 qb q net1 net1 sky130_fd_pr__pfet_01v8 L=0.15 W={WPU} nf=1 ad='int((1 + 1)/2) * {WPU} / 1 * 0.29' as='int((1 + 2)/2) * {WPU} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WPU} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WPU} / 1 + 0.29)' nrd='0.29 / {WPU} ' nrs='0.29 / {WPU} ' sa=0
++ sb=0 sd=0 mult=1
+XM4 qb q 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WPD} nf=1 ad='int((1 + 1)/2) * {WPD} / 1 * 0.29' as='int((1 + 2)/2) * {WPD} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WPD} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WPD} / 1 + 0.29)' nrd='0.29 / {WPD} ' nrs='0.29 / {WPD} ' sa=0
++ sb=0 sd=0 mult=1
+VDD net1 0 1.8
+XM5 q wl bl 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WAX} nf=1 ad='int((1 + 1)/2) * {WAX} / 1 * 0.29' as='int((1 + 2)/2) * {WAX} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WAX} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WAX} / 1 + 0.29)' nrd='0.29 / {WAX} ' nrs='0.29 / {WAX} ' sa=0
++ sb=0 sd=0 mult=1
+XM9 blb wl qb 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WAX} nf=1 ad='int((1 + 1)/2) * {WAX} / 1 * 0.29' as='int((1 + 2)/2) * {WAX} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WAX} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WAX} / 1 + 0.29)' nrd='0.29 / {WAX} ' nrs='0.29 / {WAX} ' sa=0
++ sb=0 sd=0 mult=1
+VWL wl_in 0 PWL(0 0 10n 0 10.1n 1.8 10.2n 1.8 10.3n 0 35n 0 35.1n 1.8 35.15n 1.8 35.25n 0)
+XM6 bl pre_b blb net2 sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XM7 bl pre_b net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XM8 blb pre_b net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+VPRE pre_b 0 PULSE(0 1.8 5n 100p 100p 19.8n 25n)
+C1 bl 0 20f
+C2 blb 0 20f
+VDD2 net2 0 1.8
+XM10 db net3 net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM11 db net3 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XM12 web net4 net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM13 web net4 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XM14 net5 web net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0
++ sd=0 mult=1
+XM15 bl db net5 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0 sd=0
++ mult=1
+XM16 bl db net6 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM17 net6 net4 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM18 net8 web net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0
++ sd=0 mult=1
+XM19 blb net3 net8 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0
++ sd=0 mult=1
+XM20 blb net3 net7 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM21 net7 net4 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+VDATA net3 0 0
+VWE net4 0 PULSE(0 1.8 9.8n 100p 100p 500p 100n)
+XM22 wlb wl_in net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM23 wlb wl_in 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XM24 wl wlb net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM25 wl wlb 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XM26 net10 bl net9 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM27 net11 blb net9 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM28 net9 vsae 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=1
+XM29 sa_b sa net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM30 sa sa_b net2 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM31 sa_b sa net10 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM33 sa sa_b net11 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM34 net2 vsae sa net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM35 net2 vsae sa_b net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM36 net2 vsae net11 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM37 net2 vsae net10 net2 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+VSAE vsae 0 PULSE(0 1.8 35.08n 100p 100p 5n 100n)
+**** begin user architecture code
+
+.lib /home/veer/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+
+.ic V(q)=1.8 V(qb)=0
+
+
+.tran 1p 55n
+
+
+.param WPU=1
+.param WPD=1.5
+.param WAX=0.667
+
+**** end user architecture code
+**.ends
+.end
