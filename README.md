@@ -475,5 +475,55 @@ Therefore, an SAE waiting time of 80 ps is selected as a nominal design compromi
 
 The resulting reduction in total read delay is approximately 76.84%.
 
-The selected timing provides greater nominal sensing headroom than the 60 ps configuration. Robustness against process variation and sense amplifier mismatch has not been evaluated.
+
+### 4.2 Read Wordline Pulse Width Optimisation
+
+Once the sense amplifier has resolved the stored data, further bitline discharge is unnecessary and increases the energy required for subsequent precharging.
+
+The read wordline pulse duration is progressively reduced while maintaining the previously selected SAE waiting time of 80 ps.
+
+The WL_IN rise and fall times are retained at 100 ps each.
+
+#### Sweep Results
+
+| WL_IN High-Level Duration (ps) | Minimum Discharging Bitline Voltage (V) | Read Energy (fJ) | Read Delay (ps) |
+|---:|---:|---:|---:|
+| 10000 | -0.0275 | 206.34 | 126.14 |
+| 500 | -0.0232 | 202.93 | 126.14 |
+| 200 | 0.0470 | 198.66 | 126.14 |
+| 100 | 0.3079 | 183.19 | 126.14 |
+| 50 | 0.5896 | 166.69 | 126.14 |
+
+All configurations successfully complete the read operation.
+
+<img width="1780" height="998" alt="image" src="https://github.com/user-attachments/assets/65e854c9-0909-44f0-95e3-0a27084aed59" />
+
+<i>Effect of read wordline pulse duration on read energy and bitline discharge.</i>
+</p>
+
+#### Design Selection
+
+A WL_IN high-level duration of 50 ps is selected, as it achieves the lowest read energy among the evaluated configurations without increasing read latency.
+
+The corresponding wordline timing characteristics are:
+
+| Parameter | Selected Value |
+|---|---:|
+| WL_IN High-Level Duration | 50 ps |
+| WL_IN Pulse Width (50% to 50%) | 150 ps |
+| Actual WL Pulse Width (50% to 50%) | 157.41 ps |
+| Actual WL Rise Time (10–90%) | 20.76 ps |
+| Actual WL Fall Time (90–10%) | 15.47 ps |
+
+#### Improvement
+
+| Metric | Before Optimisation | After Optimisation |
+|---|---:|---:|
+| WL_IN High-Level Duration | 10000 ps | 50 ps |
+| Read Energy | 206.34 fJ | 166.69 fJ |
+| Read Delay | 126.14 ps | 126.14 ps |
+
+The selected configuration achieves a 19.22% reduction in read energy without any read latency penalty.
+
+
 
