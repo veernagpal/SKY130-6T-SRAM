@@ -628,6 +628,57 @@ Bash scripts automate parameterised netlist generation and Ngspice simulations, 
 The extracted metrics are consolidated into CSV files and visualised using Shmoo plots to shortlist stable configurations for further dynamic performance and energy analysis.
 
 
+### 5.2 Static Stability Analysis and Shmoo Plots
+
+The 27 transistor sizing configurations are evaluated using HSNM, RSNM and WTP as the static stability metrics.
+
+The results are visualised using Shmoo plots.
+
+#### Hold Static Noise Margin (HSNM)
+
+<img width="962" height="338" alt="image" src="https://github.com/user-attachments/assets/5cf48da2-8758-49dc-9b45-7eb484a83f63" />
+
+<img src="figures/hsnm_shmoo.png" width="950">
+</p>
+
+HSNM varies between 695.10 mV and 717.25 mV across the design space.
+
+The access transistor width has negligible influence on HSNM because the access transistors are disabled during hold. The noise margin is primarily determined by the strength balance between the pull-up and pull-down transistors.
+
+#### Read Static Noise Margin (RSNM)
+
+<img width="965" height="328" alt="image" src="https://github.com/user-attachments/assets/78bfcc8b-00d4-40c9-97f1-890a35ad5aa0" />
+
+<img src="figures/rsnm_shmoo.png" width="950">
+</p>
+
+RSNM varies between 191.89 mV and 545.71 mV.
+
+Increasing the pull-down transistor width or reducing the access transistor width improves read stability by limiting the voltage disturbance at the storage node holding logic 0.
+
+#### Write Trip Point (WTP)
+
+<img width="962" height="332" alt="image" src="https://github.com/user-attachments/assets/26a37a7c-91e1-4a73-ad53-755fb56992dc" />
+
+<img src="figures/wtp_shmoo.png" width="950">
+</p>
+
+The extracted WTP values range from 14.63 mV to 786.63 mV.
+
+Increasing the access transistor width or reducing the pull-up transistor width improves write ability.
+
+Three configurations with weak access transistors and relatively strong pull-up and pull-down transistors return NA, indicating that a valid write crossover could not be extracted during the DC sweep.
+
+#### Key Observations
+
+- HSNM is comparatively insensitive to the evaluated transistor sizing variations.
+- Stronger pull-down and weaker access transistors favour read stability.
+- Stronger access and weaker pull-up transistors favour write ability.
+- Maximising RSNM alone can severely compromise write ability.
+
+
+
+
 
 
 
